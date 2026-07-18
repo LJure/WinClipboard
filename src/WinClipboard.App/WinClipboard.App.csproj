@@ -32,21 +32,18 @@
   </ItemGroup>
 
   <!--
-    Defining the "Msix" ProjectCapability here allows the Single-project MSIX Packaging
-    Tools extension to be activated for this project even if the Windows App SDK Nuget
-    package has not yet been restored.
+    此处声明 "Msix" ProjectCapability，使单项目 MSIX 打包工具扩展能够在
+    Windows App SDK NuGet 包尚未还原时仍识别本项目。
   -->
   <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
     <ProjectCapability Include="Msix" />
   </ItemGroup>
 
   <!--
-    Microsoft.Windows.SDK.BuildTools.WinApp adds first-class support for
-    `dotnet run` on packaged WinUI apps: it hooks the .NET CLI Run target to
-    register a debug identity via the winapp CLI and launch the app with
-    package identity (AUMID).
-    Set <EnableWinAppRunSupport>false</EnableWinAppRunSupport> in a
-    <PropertyGroup> above to opt out.
+    Microsoft.Windows.SDK.BuildTools.WinApp 为已打包 WinUI 应用提供 `dotnet run`
+    支持：它挂接 .NET CLI 的 Run 目标，经由 winapp CLI 注册调试身份，再以
+    包标识（AUMID）启动应用。若不需要此能力，可在上方 PropertyGroup 中设置
+    <EnableWinAppRunSupport>false</EnableWinAppRunSupport>。
   -->
   <ItemGroup>
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2270" />
@@ -60,19 +57,18 @@
   </ItemGroup>
 
   <!--
-    Defining the "HasPackageAndPublishMenuAddedByProject" property here allows the Solution
-    Explorer "Package and Publish" context menu entry to be enabled for this project even if
-    the Windows App SDK Nuget package has not yet been restored.
+    此处声明 "HasPackageAndPublishMenuAddedByProject"，使解决方案资源管理器的
+    "Package and Publish" 菜单在 Windows App SDK NuGet 包尚未还原时仍对本项目可用。
   -->
   <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
     <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
   </PropertyGroup>
 
-  <!-- Publish Properties -->
+  <!-- 发布属性。 -->
   <PropertyGroup>
-    <!-- Release optimization is assessed during packaging, not ordinary CI builds. -->
+    <!-- Release 优化在打包阶段单独评估，普通 CI 构建不启用。 -->
     <PublishReadyToRun>False</PublishReadyToRun>
-    <!-- WinUI XAML and the planned plugin boundary are not trim-safe by default. -->
+    <!-- WinUI XAML 与计划中的插件边界默认不具备裁剪安全性。 -->
     <PublishTrimmed>False</PublishTrimmed>
   </PropertyGroup>
 </Project>

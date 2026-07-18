@@ -1,12 +1,11 @@
 namespace WinClipboard.Application.Tests;
 
 /// <summary>
-/// Verifies that the test project references the Application layer before use
-/// cases and their contract tests are added in the first functional slice.
+/// 验证测试项目已引用 Application 层，为后续用例及其契约测试提供基线。
 /// </summary>
 public sealed class ApplicationAssemblyTests
 {
-	/// <summary>Confirms that the marker is loaded from the Application assembly.</summary>
+    /// <summary>确认标记类型来自 Application 程序集。</summary>
 	[Fact]
 	public void ApplicationAssemblyMarker_ComesFromApplicationAssembly()
 	{

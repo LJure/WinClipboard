@@ -1,5 +1,5 @@
 <Project>
-  <!-- Shared build policy for every hand-written project in this repository. -->
+  <!-- 适用于本仓库所有手写项目的统一构建策略。 -->
   <PropertyGroup>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
