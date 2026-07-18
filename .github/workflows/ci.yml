@@ -19,7 +19,7 @@ jobs:
           global-json-file: global.json
 
       - name: Restore
-        run: dotnet restore WinClipboard.slnx
+        run: dotnet restore WinClipboard.slnx --runtime win-x64
 
       - name: Build
         run: dotnet build WinClipboard.slnx --configuration Release --no-restore
