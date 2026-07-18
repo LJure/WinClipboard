@@ -70,8 +70,8 @@
 
   <!-- Publish Properties -->
   <PropertyGroup>
-    <PublishReadyToRun Condition="'$(Configuration)' == 'Debug'">False</PublishReadyToRun>
-    <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
+    <!-- Release optimization is assessed during packaging, not ordinary CI builds. -->
+    <PublishReadyToRun>False</PublishReadyToRun>
     <!-- WinUI XAML and the planned plugin boundary are not trim-safe by default. -->
     <PublishTrimmed>False</PublishTrimmed>
   </PropertyGroup>
