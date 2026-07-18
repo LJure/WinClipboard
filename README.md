@@ -6,8 +6,8 @@ WinClipboard 是使用 WinUI 3 与 C#/.NET 构建的 Windows 原生剪贴板历�
 
 ```text
 WinClipboard.App -> WinClipboard.Application -> WinClipboard.Domain
-                     WinClipboard.Infrastructure implements application/domain ports
-WinClipboard.PluginSdk is the only contract surface available to external plugins.
+                     WinClipboard.Infrastructure 实现应用层和领域层端口
+WinClipboard.PluginSdk 是对外插件唯一可用的契约边界。
 ```
 
 本解决方案从分层单体开始：UI、应用用例、领域规则、Windows 集成与存储可分别测试，但作为一个桌面应用共同发布。
@@ -22,7 +22,10 @@ WinClipboard.PluginSdk is the only contract surface available to external plugin
 & C:\Users\26856\.dotnet\dotnet.exe test --configuration Debug --no-build
 ```
 
-当前应用仅提供启动基线；剪贴板采集、持久化和选择器 UI 将在后续垂直切片中实现。
+当前开发版本启动后会监听 `WM_CLIPBOARDUPDATE`，将 Unicode 文本异步保存至
+`%LOCALAPPDATA%\WinClipboard\dev-codex\history.sqlite3`。监听消息窗口不阻塞 UI，
+SQLite 写入由应用层采集服务串行编排。选择器 UI、去重和敏感内容规则仍将在后续
+垂直切片中实现。
 
 ## 仓库约定
 
