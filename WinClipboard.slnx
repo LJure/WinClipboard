@@ -9,5 +9,6 @@
   <Folder Name="/tests/">
     <Project Path="tests/WinClipboard.Application.Tests/WinClipboard.Application.Tests.csproj" />
     <Project Path="tests/WinClipboard.Domain.Tests/WinClipboard.Domain.Tests.csproj" />
+    <Project Path="tests/WinClipboard.Infrastructure.Tests/WinClipboard.Infrastructure.Tests.csproj" />
   </Folder>
 </Solution>

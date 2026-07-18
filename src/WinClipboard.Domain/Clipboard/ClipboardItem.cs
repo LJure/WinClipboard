@@ -65,4 +65,38 @@ public sealed record ClipboardItem
 			formats,
 			isPinned: false);
 	}
+
+	/// <summary>
+	/// 根据受信任持久化层读取的数据重建历史快照。格式集合会被复制，避免调用方
+	/// 在重建后通过原始集合改变快照内容。
+	/// </summary>
+	/// <param name="id">持久化的非空稳定标识符。</param>
+	/// <param name="createdAt">持久化的采集时间。</param>
+	/// <param name="sourceApplication">持久化的可选源应用元数据。</param>
+	/// <param name="formats">属于此快照的非空格式集合。</param>
+	/// <param name="isPinned">持久化的置顶状态。</param>
+	/// <returns>由持久化数据重建的不可变快照。</returns>
+	/// <exception cref="ArgumentNullException">当 <paramref name="formats"/> 为 null 时引发。</exception>
+	/// <exception cref="ArgumentException">当 <paramref name="formats"/> 为空或包含 null 时引发。</exception>
+	public static ClipboardItem Rehydrate(
+		ClipboardItemId id,
+		DateTimeOffset createdAt,
+		string? sourceApplication,
+		IReadOnlyList<ClipboardFormat> formats,
+		bool isPinned)
+	{
+		ArgumentNullException.ThrowIfNull(formats);
+
+		if (formats.Count == 0 || formats.Any(static format => format is null))
+		{
+			throw new ArgumentException("剪贴板快照必须至少包含一个非空格式。", nameof(formats));
+		}
+
+		return new ClipboardItem(
+			id,
+			createdAt,
+			string.IsNullOrWhiteSpace(sourceApplication) ? null : sourceApplication.Trim(),
+			formats.ToArray(),
+			isPinned);
+	}
 }
