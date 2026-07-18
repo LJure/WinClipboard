@@ -5,6 +5,12 @@
     <ProjectReference Include="..\WinClipboard.Application\WinClipboard.Application.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.10" />
+    <!-- 覆盖 Microsoft.Data.Sqlite 传递引入且被标记为高危的 2.1.11 版本。 -->
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.12" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
