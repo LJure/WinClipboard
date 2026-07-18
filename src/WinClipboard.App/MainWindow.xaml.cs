@@ -3,17 +3,12 @@ using Microsoft.UI.Xaml;
 namespace WinClipboard.Desktop;
 
 /// <summary>
-/// Hosts the root navigation frame and the WinUI title bar for the application shell.
-/// </summary>
-
-/// <summary>
-/// The application window. This hosts a Frame that displays pages. Add your
-/// UI and logic to MainPage.xaml / MainPage.xaml.cs instead of here so you
-/// can use Page features such as navigation events and the Loaded lifecycle.
+/// 承载应用外壳的根导航 Frame 与 WinUI 标题栏。
+/// 页面 UI 和交互逻辑应放在对应 Page 中，以便使用导航事件与 Loaded 生命周期。
 /// </summary>
 public sealed partial class MainWindow : Window
 {
-    /// <summary>Initializes window chrome and navigates to the startup placeholder page.</summary>
+    /// <summary>初始化窗口外观，并导航至启动占位页。</summary>
     public MainWindow()
     {
         InitializeComponent();
@@ -23,7 +18,7 @@ public sealed partial class MainWindow : Window
 
         AppWindow.SetIcon("Assets/AppIcon.ico");
 
-        // Navigate the root frame to the main page on startup.
+        // 启动时将根 Frame 导航到主页面。
         RootFrame.Navigate(typeof(MainPage));
     }
 }

@@ -1,15 +1,13 @@
-# Third-party notices
+# 第三方声明
 
-This file records direct package dependencies in the engineering baseline. It
-must be updated whenever a package is added, removed, or redistributed.
+本文件记录工程基线中的直接包依赖。新增、移除或重新分发任何包时，必须同步更新本文件。
 
-| Package | Version | License / notice source |
+| 包 | 版本 | 许可证或声明来源 |
 | --- | ---: | --- |
-| CommunityToolkit.Mvvm | 8.4.2 | MIT, as declared in the NuGet package metadata |
-| Microsoft.WindowsAppSDK | 2.3.1 | Microsoft Windows App SDK license, included as `license.txt` in the NuGet package |
-| Microsoft.Windows.SDK.BuildTools | 10.0.28000.2270 | Microsoft package license terms, as declared in the NuGet package metadata |
-| Microsoft.Windows.SDK.BuildTools.WinApp | 0.4.0 | Microsoft package license terms, as declared in the NuGet package metadata |
-| xUnit and test platform packages | versions locked in test projects | Development and CI only; review their package notices before redistributing test artifacts |
+| CommunityToolkit.Mvvm | 8.4.2 | NuGet 包元数据声明为 MIT |
+| Microsoft.WindowsAppSDK | 2.3.1 | NuGet 包内附带的 `license.txt`：Microsoft Windows App SDK 许可证 |
+| Microsoft.Windows.SDK.BuildTools | 10.0.28000.2270 | NuGet 包元数据声明的 Microsoft 软件许可条款 |
+| Microsoft.Windows.SDK.BuildTools.WinApp | 0.4.0 | NuGet 包元数据声明的 Microsoft 软件许可条款 |
+| xUnit 与测试平台包 | 版本锁定于测试项目 | 仅用于开发与 CI；重新分发测试产物前应复核其包声明 |
 
-The application source and official project-owned components are licensed under
-Apache-2.0. Third-party licenses remain governed by their respective authors.
+应用源码与项目自有的官方组件使用 Apache-2.0；第三方组件仍受各自作者许可证约束。

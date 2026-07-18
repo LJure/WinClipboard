@@ -1,32 +1,31 @@
 namespace WinClipboard.Domain.Clipboard;
 
 /// <summary>
-/// Provides a non-empty stable identifier for one clipboard-history snapshot.
-/// The value is generated before persistence so domain and application layers do
-/// not depend on a database-generated identity.
+/// 为一条剪贴板历史快照提供非空的稳定标识符。标识符在持久化前生成，
+/// 因此领域层和应用层不依赖数据库生成的身份值。
 /// </summary>
 public readonly record struct ClipboardItemId
 {
-	/// <summary>Gets the GUID value used by persistence and cross-layer contracts.</summary>
+	/// <summary>获取持久化和跨层契约使用的 GUID 值。</summary>
 	public Guid Value { get; }
 
 	/// <summary>
-	/// Initializes a stable clipboard-item identifier.
+	/// 初始化稳定的剪贴板条目标识符。
 	/// </summary>
-	/// <param name="value">The non-empty GUID that identifies the item.</param>
-	/// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="value"/> is empty.</exception>
+	/// <param name="value">标识条目的非空 GUID。</param>
+	/// <exception cref="ArgumentOutOfRangeException">当 <paramref name="value"/> 为空时引发。</exception>
 	public ClipboardItemId(Guid value)
 	{
 		if (value == Guid.Empty)
 		{
-			throw new ArgumentOutOfRangeException(nameof(value), "A clipboard item identifier cannot be empty.");
+			throw new ArgumentOutOfRangeException(nameof(value), "剪贴板条目标识符不能为空。");
 		}
 
 		Value = value;
 	}
 
-	/// <summary>Creates a new identifier for a clipboard snapshot that is not yet persisted.</summary>
-	/// <returns>A newly generated non-empty identifier.</returns>
+	/// <summary>为尚未持久化的剪贴板快照创建新标识符。</summary>
+	/// <returns>新生成的非空标识符。</returns>
 	public static ClipboardItemId New()
 	{
 		return new ClipboardItemId(Guid.NewGuid());

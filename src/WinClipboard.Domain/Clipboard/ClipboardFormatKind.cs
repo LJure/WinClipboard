@@ -1,11 +1,11 @@
 namespace WinClipboard.Domain.Clipboard;
 
 /// <summary>
-/// Identifies the semantic payload represented by a clipboard format. New kinds
-/// are additive so persisted history can remain readable across application versions.
+/// 标识剪贴板格式所代表的语义载荷。新增格式必须保持追加式演进，
+/// 以确保已持久化的历史记录可跨应用版本读取。
 /// </summary>
 public enum ClipboardFormatKind
 {
-	/// <summary>Unicode text captured from the Windows clipboard.</summary>
+	/// <summary>从 Windows 剪贴板采集的 Unicode 文本。</summary>
 	UnicodeText = 1,
 }

@@ -1,13 +1,11 @@
 namespace WinClipboard.Domain.Tests;
 
 /// <summary>
-/// Verifies that the test project references the standalone Domain layer.
-/// This prevents an accidental project-reference regression from silently
-/// removing the domain test target during the initial solution setup.
+/// 验证测试项目已引用独立的 Domain 层，防止项目引用回退而悄然移除领域测试目标。
 /// </summary>
 public sealed class DomainAssemblyTests
 {
-	/// <summary>Confirms that the marker is loaded from the Domain assembly.</summary>
+    /// <summary>确认标记类型来自 Domain 程序集。</summary>
 	[Fact]
 	public void DomainAssemblyMarker_ComesFromDomainAssembly()
 	{

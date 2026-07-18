@@ -1,18 +1,17 @@
 namespace WinClipboard.Application.Clipboard.Contracts;
 
 /// <summary>
-/// Describes the stable, user-actionable outcome of a history command without
-/// exposing implementation-specific exceptions across the application boundary.
+/// 描述历史命令稳定且可供用户处理的结果，不跨应用边界暴露实现专属异常。
 /// </summary>
 public sealed record ClipboardCommandResult(
 	ClipboardCommandStatus Status,
 	string? ErrorCode = null)
 {
-	/// <summary>Gets whether the command completed its requested state change.</summary>
+	/// <summary>获取命令是否已完成请求的状态变更。</summary>
 	public bool IsSuccess => Status == ClipboardCommandStatus.Succeeded;
 
-	/// <summary>Creates a successful command outcome.</summary>
-	/// <returns>A result that represents a completed command.</returns>
+	/// <summary>创建成功的命令结果。</summary>
+	/// <returns>表示命令已完成的结果。</returns>
 	public static ClipboardCommandResult Succeeded()
 	{
 		return new ClipboardCommandResult(ClipboardCommandStatus.Succeeded);
@@ -20,19 +19,19 @@ public sealed record ClipboardCommandResult(
 }
 
 /// <summary>
-/// Categorizes expected clipboard-command outcomes for the UI and diagnostics.
+/// 为 UI 与诊断分类预期内的剪贴板命令结果。
 /// </summary>
 public enum ClipboardCommandStatus
 {
-	/// <summary>The requested state change completed.</summary>
+	/// <summary>请求的状态变更已完成。</summary>
 	Succeeded = 0,
 
-	/// <summary>The requested history item no longer exists.</summary>
+	/// <summary>请求的历史记录已不存在。</summary>
 	NotFound = 1,
 
-	/// <summary>The command was rejected by an application rule or unavailable system state.</summary>
+	/// <summary>命令被应用规则或不可用的系统状态拒绝。</summary>
 	Rejected = 2,
 
-	/// <summary>An unexpected failure was isolated and recorded for diagnostics.</summary>
+	/// <summary>意外失败已被隔离并记录供诊断使用。</summary>
 	Failed = 3,
 }

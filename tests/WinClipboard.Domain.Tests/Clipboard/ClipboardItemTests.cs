@@ -3,12 +3,11 @@ using WinClipboard.Domain.Clipboard;
 namespace WinClipboard.Domain.Tests.Clipboard;
 
 /// <summary>
-/// Verifies the invariants of a text-only clipboard snapshot before persistence
-/// and Windows capture implementations are introduced.
+/// 在引入持久化和 Windows 采集实现前，验证纯文本剪贴板快照的不变量。
 /// </summary>
 public sealed class ClipboardItemTests
 {
-	/// <summary>Confirms that text capture preserves content and creates one primary format.</summary>
+	/// <summary>确认文本采集保留原始内容并创建一个主格式。</summary>
 	[Fact]
 	public void CaptureText_PreservesTextAndCreatesUnicodeTextFormat()
 	{
@@ -26,7 +25,7 @@ public sealed class ClipboardItemTests
 		Assert.Equal(text, format.Data);
 	}
 
-	/// <summary>Confirms that a clipboard identifier rejects the default GUID sentinel.</summary>
+	/// <summary>确认剪贴板标识符拒绝默认 GUID 哨兵值。</summary>
 	[Fact]
 	public void ClipboardItemId_RejectsEmptyGuid()
 	{

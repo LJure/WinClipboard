@@ -1,8 +1,7 @@
 namespace WinClipboard.Application.Clipboard.Contracts;
 
 /// <summary>
-/// Contains one requested page of selector-safe history data and the total number
-/// of matching entries at the time of the query.
+/// 包含一页适合选择器展示的历史数据，以及查询时匹配条目的总数。
 /// </summary>
 public sealed record ClipboardHistoryPage(
 	IReadOnlyList<ClipboardItemSummary> Items,

@@ -3,27 +3,27 @@ using WinClipboard.Domain.Clipboard;
 namespace WinClipboard.Application.Clipboard.Contracts;
 
 /// <summary>
-/// Defines the read-only history operations available to the WinUI layer. Results
-/// contain DTOs rather than database entities and may complete away from the UI thread.
+/// 定义 WinUI 层可使用的只读历史操作。结果使用 DTO 而非数据库实体，
+/// 且可能在 UI 线程外完成。
 /// </summary>
 public interface IClipboardQueryService
 {
 	/// <summary>
-	/// Queries one page of history ordered by the application's current history policy.
+	/// 按应用当前历史策略查询一页记录。
 	/// </summary>
-	/// <param name="query">Paging, search, and pin-filter parameters.</param>
-	/// <param name="cancellationToken">Cancels stale selector or search requests.</param>
-	/// <returns>A page of selector-safe item summaries.</returns>
+	/// <param name="query">分页、搜索和置顶筛选参数。</param>
+	/// <param name="cancellationToken">用于取消过期的选择器或搜索请求。</param>
+	/// <returns>一页适合选择器展示的条目摘要。</returns>
 	Task<ClipboardHistoryPage> QueryHistoryAsync(
 		ClipboardHistoryQuery query,
 		CancellationToken cancellationToken);
 
 	/// <summary>
-	/// Retrieves one complete snapshot for a future preview or editor surface.
+	/// 为后续预览或编辑器界面获取一条完整快照。
 	/// </summary>
-	/// <param name="itemId">The item to retrieve.</param>
-	/// <param name="cancellationToken">Cancels the request if the selected item changes.</param>
-	/// <returns>The snapshot when it exists; otherwise null.</returns>
+	/// <param name="itemId">要获取的条目。</param>
+	/// <param name="cancellationToken">当选中条目变化时取消请求。</param>
+	/// <returns>条目存在时返回快照；否则返回 null。</returns>
 	Task<ClipboardItem?> GetItemAsync(
 		ClipboardItemId itemId,
 		CancellationToken cancellationToken);

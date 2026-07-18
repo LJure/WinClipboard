@@ -24,7 +24,7 @@
             </TitleBar.IconSource>
         </TitleBar>
 
-        <!-- The root frame will host the selector, editor, and settings surfaces. -->
+        <!-- 根 Frame 后续承载选择器、编辑器和设置页面。 -->
         <Frame x:Name="RootFrame" Grid.Row="1" />
     </Grid>
 </Window>

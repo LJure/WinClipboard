@@ -1,8 +1,8 @@
 # WinClipboard
 
-WinClipboard is a native Windows clipboard-history and quick-paste application built with WinUI 3 and C#/.NET.
+WinClipboard 是使用 WinUI 3 与 C#/.NET 构建的 Windows 原生剪贴板历史与快速粘贴应用。
 
-## Architecture
+## 架构
 
 ```text
 WinClipboard.App -> WinClipboard.Application -> WinClipboard.Domain
@@ -10,11 +10,11 @@ WinClipboard.App -> WinClipboard.Application -> WinClipboard.Domain
 WinClipboard.PluginSdk is the only contract surface available to external plugins.
 ```
 
-The solution intentionally starts as a layered monolith. UI, application use cases, domain rules, Windows integration, and storage are independently testable but ship together in one desktop app.
+本解决方案从分层单体开始：UI、应用用例、领域规则、Windows 集成与存储可分别测试，但作为一个桌面应用共同发布。
 
-## Local development
+## 本地开发
 
-Use the SDK pinned in `global.json`:
+使用 `global.json` 锁定的 SDK：
 
 ```powershell
 & C:\Users\26856\.dotnet\dotnet.exe restore
@@ -22,11 +22,11 @@ Use the SDK pinned in `global.json`:
 & C:\Users\26856\.dotnet\dotnet.exe test --configuration Debug --no-build
 ```
 
-The app currently provides only a startup baseline. Clipboard capture, persistence, and the selector UI begin in the next vertical slice.
+当前应用仅提供启动基线；剪贴板采集、持久化和选择器 UI 将在后续垂直切片中实现。
 
-## Repository conventions
+## 仓库约定
 
-- `src/` contains production projects; `tests/` contains their test projects.
-- Code follows `.editorconfig`; hand-written code documents its responsibility and non-obvious constraints.
-- Never commit signing certificates, local profiles, clipboard data, or diagnostic logs.
-- Build and test changes through pull requests; the CI workflow is the minimum required validation.
+- `src/` 存放生产项目；`tests/` 存放对应测试项目。
+- 代码遵循 `.editorconfig`；所有手写源码注释、README、开发说明与 CI 注释均使用中文，术语、接口名和许可证原文除外。
+- 不提交签名证书、本地 profile、剪贴板数据或诊断日志。
+- 所有构建与测试改动经由 Pull Request 合入；CI 是最低验证要求。
