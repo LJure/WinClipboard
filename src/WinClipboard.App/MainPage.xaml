@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="WinClipboard.Desktop.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:WinClipboard.Desktop"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="560" Spacing="12">
+        <TextBlock Text="WinClipboard" Style="{StaticResource TitleTextBlockStyle}" />
+        <TextBlock Text="工程基线已就绪。下一步将实现文本剪贴板历史的首个端到端切片。" TextWrapping="Wrap" />
+    </StackPanel>
+</Page>

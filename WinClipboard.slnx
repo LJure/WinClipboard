@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WinClipboard.App/WinClipboard.App.csproj" />
+    <Project Path="src/WinClipboard.Application/WinClipboard.Application.csproj" />
+    <Project Path="src/WinClipboard.Domain/WinClipboard.Domain.csproj" />
+    <Project Path="src/WinClipboard.Infrastructure/WinClipboard.Infrastructure.csproj" />
+    <Project Path="src/WinClipboard.PluginSdk/WinClipboard.PluginSdk.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WinClipboard.Application.Tests/WinClipboard.Application.Tests.csproj" />
+    <Project Path="tests/WinClipboard.Domain.Tests/WinClipboard.Domain.Tests.csproj" />
+  </Folder>
+</Solution>

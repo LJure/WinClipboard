@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "WinClipboard.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "WinClipboard.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
